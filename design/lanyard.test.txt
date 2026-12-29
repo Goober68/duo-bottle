@@ -1,0 +1,43 @@
+{
+ "title": "Lanyard tug",
+ "format": "4.156",
+ "target": 2,
+ "maxDeflection": "2 mm",
+ "body": "collar",
+ "inputs": [
+  "body.grams + (620 g as mass)",
+  "collar.loop_hole",
+  "collar.outer_r"
+ ],
+ "partMaterial": "PC",
+ "madeFor": {
+  "loads": "source=d4rboho2166136261;axis=z;parts=3emdk,1,0 49k5b,2,2 doyrv,1,1 gkhcv,2,0 pqqrd,1,1 qnuvs,1,1 t2ebf,1,0 talwn,2,0 td6vj,1,1 yk7b0,2,0;49k5b:contact=-45,59,-16,12,-12,16 -45,45,-30.5,-30.5,-26.5,-26.5 -23.4,3.5,2.6,2.6,3.5,3.5;doyrv:contact=-45,59,48.8,59 -45,45,-15.9,15.5 -23.4,3.5,-23.4,3.5;pqqrd:contact=-45,59,-39.3,39.3 -45,45,-39.1,39.1 -23.4,3.5,-6.4,-4;qnuvs:contact=-45,59,-41,41 -45,45,-41,41 -23.4,3.5,-23.4,-1.9;td6vj:contact=-45,59,-39.4,39.4 -45,45,-39.2,39.2 -23.4,3.5,-4,3.5;td6vj:material=PC;body.grams + (620 g as mass) @ body.grams:g1:261.1874=881.1874;collar.loop_hole @ collar.loop_hole:mm1:7=7;collar.outer_r @ collar.outer_r:mm1:45=45;qnuvs:layout=15900,0,0,0,-99.1,104,89.9,26.9;doyrv:layout=4160,0,63.6,-0.2,-52.4,104,89.9,26.9;making=llznha;weighed=za5h7r,1pwshzv;#=1y418ck",
+  "touches": "0=1;0:td6vj=1;1=0.86;1:doyrv=0.86",
+  "strength": "formed=",
+  "answer": "source=d4rboho2166136261;axis=z;solid=2002761933;strength=4247202417;up=[0,0,1];asked=2854390975;seconds=29"
+ },
+ "partBox": [
+  [-44.96,-44.96,-23.4],
+  [59,44.96,3.5]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "duration": 0,
+ "clamps": [
+  {
+   "name": "Held by bottle",
+   "faces": [
+    "bore flat [0,0,-1] from [-39.78,-39.78,0] to [39.78,39.78,0] 0t7z-lpm3-12-@gk8d"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Lanyard",
+   "faces": [
+    "loop_hole_cut hole [0,0,-1] from [47.5,-3.5,-22] to [54.5,3.5,2.5] 0t7z-lpm3-278-@hl9l"
+   ],
+   "force": [0,0,"80 N"]
+  }
+ ]
+}

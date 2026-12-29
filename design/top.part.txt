@@ -1,0 +1,64 @@
+partdown 3
+part "Spout top" {
+  use body = part("body.part")
+  material "PC"
+  color "#f4efe4"
+  made by print(walls: 5, infill: 100)
+  or made by print(process: "MJF"), material "PA12"
+
+  // Heights here start at the top of the main seal
+  let boss_r = body.inner_r + 1 mm
+  let xc = 14 mm
+  let lid_w = 12 mm
+  let spout_h = 20 mm
+  let hinge_y = 21 mm
+  let hinge_z = 22.5 mm
+  // why: the button pivots just behind the lid edge that it holds, so pressure from inside can only shut it tighter
+  let latch_y = 20 mm
+  let latch_z = 16 mm
+  let boss_h = 8.5 mm
+
+  sketch flange_plan on xy {
+    outline = circle(r: body.inner_r + 4.4 mm) - ((circle(r: 60 mm) - circle(r: body.inner_r + 1.7 mm)) & rect(8.6 mm, 200 mm))
+  }
+  flange = extrude(flange_plan, 4 mm)
+  sketch boss_plan on xy { outline = circle(r: boss_r) - ((circle(r: 60 mm) - circle(r: body.inner_r + 1.7 mm)) & rect(8.6 mm, 200 mm)) }
+  boss = extrude(boss_plan, boss_h)
+  // A spout for each drink
+  sketch spout_plan on xy(boss_h - 1 mm) { spouts = circle(d: 20 mm, center: [xc, 0]) + circle(d: 20 mm, center: [-xc, 0]) }
+  spouts = extrude(spout_plan, spout_h - boss_h + 1 mm)
+  // why: the first, thinner hinge ears were far too weak. One solid block carries both lids, with a wide middle bearing and thick outer ones.
+  sketch hinge_side on yz { bearing = polygon([[-hinge_y - 4.5 mm, 6 mm], [-hinge_y - 4.5 mm, hinge_z], [-hinge_y + 4.5 mm, hinge_z], [-hinge_y + 5.2 mm, hinge_z - 3 mm], [-hinge_y + 9 mm, hinge_z - 8 mm], [-hinge_y + 9 mm, 6 mm]]) + circle(d: 9 mm, center: [-hinge_y, hinge_z]) }
+  hinge_mid = extrude(hinge_side, 2 * (xc - lid_w / 2 - 0.4 mm), both: true)
+  hinge_right = extrude(hinge_side, 5 mm, from: xc + lid_w / 2 + 0.4 mm)
+  hinge_left = mirror(hinge_right, across: yz)
+  sketch hinge_web_side on yz { web = polygon([[-hinge_y - 4.5 mm, 6 mm], [-hinge_y - 4.5 mm, hinge_z - 5.2 mm], [-hinge_y + 6.8 mm, hinge_z - 5.2 mm], [-hinge_y + 9 mm, hinge_z - 8 mm], [-hinge_y + 9 mm, 6 mm]]) }
+  hinge_web = extrude(hinge_web_side, 2 * (xc + lid_w / 2 + 1 mm), both: true)
+  // The buttons get the same kind of block
+  sketch latch_side on yz { bearing = polygon([[latch_y - 6.5 mm, 6 mm], [latch_y - 6.5 mm, boss_h], [latch_y - 3.9 mm, latch_z - 3 mm], [latch_y - 3.9 mm, latch_z], [latch_y + 3.9 mm, latch_z], [latch_y + 3.9 mm, 6 mm]]) + circle(d: 7.8 mm, center: [latch_y, latch_z]) }
+  latch_mid = extrude(latch_side, 2 * (xc - lid_w / 2 - 0.4 mm), both: true)
+  latch_right = extrude(latch_side, 5 mm, from: xc + lid_w / 2 + 0.4 mm)
+  latch_left = mirror(latch_right, across: yz)
+  sketch latch_web_side on yz { web = polygon([[latch_y - 6.5 mm, 6 mm], [latch_y - 6.5 mm, boss_h], [latch_y - 5 mm, latch_z - 6 mm], [latch_y + 1.5 mm, latch_z - 6 mm], [latch_y + 1.5 mm, 6 mm]]) }
+  latch_web = extrude(latch_web_side, 2 * (xc + lid_w / 2 + 1 mm), both: true)
+  // One 3 mm pin runs through both lids, and one through both buttons
+  sketch pin_plan on yz { pins = circle(d: 3.1 mm, center: [-hinge_y, hinge_z]) + circle(d: 3.1 mm, center: [latch_y, latch_z]) }
+  pins = cut(pin_plan)
+  bores = hole(flange.bottom, at: [[xc, 0], [-xc, 0]], d: 15 mm)
+  // Softer lips
+  lips = fillet(edges(spouts.end), 1 mm)
+  // Seats for the button springs
+  sketch spring_plan on xy(boss_h) { seats = circle(d: 4.8 mm, center: [xc, 28.5 mm]) + circle(d: 4.8 mm, center: [-xc, 28.5 mm]) }
+  spring_seats = cut(spring_plan, depth: 2 mm)
+
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge_r = place(origin: [xc, -hinge_y, hinge_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame hinge_l = place(origin: [-xc, -hinge_y, hinge_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame latch_r = place(origin: [xc, latch_y, latch_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame latch_l = place(origin: [-xc, latch_y, latch_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame hinge_pin = place(origin: [0, -hinge_y, hinge_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame latch_pin = place(origin: [0, latch_y, latch_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame spring_r = place(origin: [xc, 28.5 mm, boss_h - 2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame spring_l = place(origin: [-xc, 28.5 mm, boss_h - 2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(flange.bottom, at: [0, 0])
+}

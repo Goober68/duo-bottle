@@ -1,0 +1,26 @@
+partdown 3
+part "Coral flip lid" {
+  use gasket = part("gasket.part")
+  material "PC"
+  color "#e2714f"
+  made by print(walls: 5, infill: 100)
+  or made by print(process: "MJF"), material "PA12"
+
+  // The origin is the hinge pin
+  sketch plan on xy(-2.1 mm) { outline = rect(23 mm, 38.2 mm, center: [0, 24.3 mm], corner: [2 mm, 2 mm, 5 mm, 5 mm]) }
+  plate = extrude(plan, 6.6 mm)
+  sketch knuckle_plan on yz { knuckle = circle(d: 9 mm) + rect(9 mm, 6.6 mm, center: [4.5 mm, 1.2 mm]) + polygon([[0, -4.5 mm], [1.2 mm, -4.33 mm], [10 mm, -2.1 mm], [10 mm, 0], [0, 0]]) }
+  knuckle = extrude(knuckle_plan, 12 mm, both: true)
+  // The button's hook rests on this step
+  sketch step_plan on yz { step = polygon([[37.6 mm, 4.7 mm], [37.6 mm, 4.5 mm], [41.6 mm, 0.5 mm], [60 mm, 0.5 mm], [60 mm, 4.7 mm]]) }
+  step = cut(step_plan)
+  sketch pin_sketch on yz { hole = circle(d: 3.4 mm) }
+  pin_hole = cut(pin_sketch)
+  // Holds the silicone disc that closes the spout. Shutting the lid squeezes the disc by a quarter of its thickness.
+  sketch seal_plan on plate.bottom { room = circle(d: 22 mm, center: [0, -21 mm]) }
+  seal_room = cut(seal_plan, depth: 0.75 * gasket.thick - 0.4 mm)
+
+  frame pin = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame seal_seat = place(origin: [0, 21 mm, -2.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.top, at: [0, 20 mm])
+}

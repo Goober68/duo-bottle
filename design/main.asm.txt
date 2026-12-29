@@ -1,0 +1,33 @@
+partdown 3
+assembly "Two-lid water bottle" {
+  use body = part("body.part")
+  use gasket = part("gasket.part")
+  use top = part("top.part")
+  use collar = part("collar.part")
+  use lid_teal = part("lid_teal.part")
+  use lid_coral = part("lid_coral.part")
+  use disc = part("disc.part", copies: 2)
+  use button = part("button.part", copies: 2)
+  use spring = part("spring.part", copies: 2)
+  use lanyard = part("lanyard.part")
+  use pin = part("pin.part", copies: 2)
+
+  param turned: angle = 180 deg in -180..180 deg "Where the lanyard loop stops"
+
+  joint seal_on = fixed(body.rim, gasket.seat, same_way: true)
+  joint top_on = fixed(gasket.top, top.under, same_way: true)
+  frame collar_seat = place(origin: [0, 0, body.height + gasket.thick + 4 mm], z: [0, 0, 1], x: [cos(turned), sin(turned), 0])
+  joint collar_on = fixed(collar_seat, collar.lip_under, same_way: true)
+  joint lanyard_on = fixed(collar.loop_top, lanyard.hole, same_way: true)
+  // Each lid swings up and back once its button is pressed
+  joint open_teal = revolute(top.hinge_l, lid_teal.pin, same_way: true, limit: 0..120 deg, at: 0 deg)
+  joint open_coral = revolute(top.hinge_r, lid_coral.pin, same_way: true, limit: 0..120 deg, at: 0 deg)
+  joint disc_teal = fixed(lid_teal.seal_seat, disc[0].under, same_way: true)
+  joint disc_coral = fixed(lid_coral.seal_seat, disc[1].under, same_way: true)
+  joint press_teal = revolute(top.latch_l, button[0].pin, same_way: true, limit: -14..0 deg, at: 0 deg)
+  joint press_coral = revolute(top.latch_r, button[1].pin, same_way: true, limit: -14..0 deg, at: 0 deg)
+  joint spring_a = fixed(top.spring_l, spring[0].foot, same_way: true)
+  joint spring_b = fixed(top.spring_r, spring[1].foot, same_way: true)
+  joint pin_a = fixed(top.hinge_pin, pin[0].middle, same_way: true)
+  joint pin_b = fixed(top.latch_pin, pin[1].middle, same_way: true)
+}

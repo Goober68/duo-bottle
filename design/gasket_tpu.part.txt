@@ -1,0 +1,19 @@
+partdown 3
+part "TPU main seal" {
+  use body = part("body.part")
+  use gasket = part("gasket.part")
+  material "TPU"
+  color "#e08a5b"
+  made by print(walls: 4, infill: 100, supports: false)
+  or made by cut, material "Silicone rubber"
+
+  // A printed stand-in for the silicone main seal, with the same outline and thickness. Print it in TPU 85A.
+  sketch plan on xy {
+    rooms = round(circle(r: body.inner_r) & rect(100 mm, 200 mm, center: [body.divider / 2 + 50 mm, 0]), 6 mm) + round(circle(r: body.inner_r) & rect(100 mm, 200 mm, center: [-body.divider / 2 - 50 mm, 0]), 6 mm)
+    post_gaps = (circle(r: 60 mm) - circle(r: body.inner_r + 1.7 mm)) & rect(8.6 mm, 200 mm)
+    outline = circle(r: body.inner_r + 4.3 mm) - rooms - post_gaps
+  }
+  sheet = extrude(plan, gasket.thick)
+  frame print_bed = place(sheet.bottom, at: [0, 0])
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,179 @@
+{
+ "title": "Try it",
+ "about": "Press a button, flip the lid and pour one drink",
+ "show": "world",
+ "format": "4.156",
+ "migratedFrom": "1qzubjz=1o2d7ie",
+ "physics": 8,
+ "result": "simulated",
+ "place": "kitchen",
+ "design": {
+  "hollow": [
+   "body",
+   "top",
+   "gasket"
+  ],
+  "flexible": [
+   "lanyard",
+   "spring",
+   "disc"
+  ]
+ },
+ "vessels": {
+  "design": {
+   "volume": "500 ml",
+   "color": "#7fc4d6"
+  },
+  "glass": {}
+ },
+ "props": {
+  "glass": {
+   "model": "tumbler",
+   "at": [
+    "body.xmin - 130 mm",
+    0,
+    0
+   ]
+  }
+ },
+ "joints": {
+  "open_teal": {
+   "friction": "0.02 N·m"
+  },
+  "open_coral": {
+   "friction": "0.02 N·m"
+  },
+  "press_teal": {
+   "spring": "0.0006 N·m/deg",
+   "rest": 0
+  },
+  "press_coral": {
+   "spring": "0.0006 N·m/deg",
+   "rest": 0
+  }
+ },
+ "grips": {
+  "design": {
+   "kind": "wrap",
+   "at": [
+    0,
+    0,
+    "90 mm"
+   ],
+   "from": [
+    1,
+    0,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  },
+  "button[1]": {
+   "kind": "finger",
+   "at": [
+    0,
+    "14 mm",
+    "3 mm"
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ]
+  },
+  "lid_coral": {
+   "kind": "finger",
+   "at": [
+    0,
+    "42 mm",
+    "-2 mm"
+   ],
+   "from": [
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "150 deg",
+   "25 deg"
+  ],
+  "at": [
+   0,
+   0,
+   "190 mm"
+  ],
+  "span": "330 mm"
+ },
+ "scenes": [
+  {
+   "title": "Flip one open",
+   "duration": "14 s",
+   "expect": [
+    "design stays upright",
+    "joint of open_coral over 90 deg",
+    "joint of open_teal under 5 deg",
+    "volume of glass over 60 ml",
+    "volume of design over 330 ml"
+   ],
+   "inputs": [
+    "72 mm <= body.d <= 80 mm",
+    "150 mm <= body.height <= 230 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "0.6 s",
+     "drive": "press_coral",
+     "to": "-13 deg",
+     "grip": "button[1]",
+     "steady": true,
+     "hold": "0.7 s",
+     "button": "Press the coral button"
+    },
+    {
+     "t": "1.4 s",
+     "for": "1 s",
+     "drive": "open_coral",
+     "to": "110 deg",
+     "grip": "lid_coral",
+     "steady": true
+    },
+    {
+     "t": "4 s",
+     "for": "1.2 s",
+     "camera": {
+      "from": [
+       "20 deg",
+       "12 deg"
+      ],
+      "at": [
+       "-70 mm",
+       0,
+       "130 mm"
+      ],
+      "span": "620 mm"
+     }
+    },
+    {
+     "t": "5 s",
+     "for": "8 s",
+     "carry": "design",
+     "to": [
+      "glass",
+      0,
+      0,
+      "135 mm"
+     ],
+     "pour": "100 ml",
+     "button": "Pour that drink"
+    }
+   ]
+  }
+ ]
+}

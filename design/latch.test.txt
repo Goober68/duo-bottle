@@ -1,0 +1,44 @@
+{
+ "title": "Button yank",
+ "format": "4.156",
+ "target": 3,
+ "maxDeflection": "2 mm",
+ "body": "top",
+ "inputs": [
+  "top.latch_z",
+  "top.latch_y",
+  "top.lid_w"
+ ],
+ "partMaterial": "PC",
+ "madeFor": {
+  "loads": "source=d4rboho2166136261;axis=z;parts=3emdk,1,1 49k5b,2,2 593qj,1,1 doyrv,1,0 gkhcv,2,2 pqqrd,1,1 qnuvs,1,1 t2ebf,1,1 talwn,2,2 yk7b0,2,2;3emdk:contact=-39.4,39.4,-25.5,-2.5 -39.2,39.2,-25.5,22.4 0,27,18,27;49k5b:contact=-39.4,39.4,-16,12,-12,16 -39.2,39.2,26.5,26.5,30.5,30.5 0,27,6.6,6.6,14.9,14.9;593qj:contact=-39.4,39.4,-39.4,39.4 -39.2,39.2,-39.2,39.2 0,27,0,7.5;gkhcv:contact=-39.4,39.4,-24.5,3.5,-3.5,24.5 -39.2,39.2,-10.5,-10.5,10.5,10.5 0,27,20,20,21.8,21.8;pqqrd:contact=-39.4,39.4,-39.3,39.3 -39.2,39.2,-39.1,39.1 0,27,0,0;qnuvs:contact=-39.4,39.4,-39.4,39.4 -39.2,39.2,-39.2,39.2 0,27,0,2.1;t2ebf:contact=-39.4,39.4,2.5,25.5 -39.2,39.2,-25.5,22.4 0,27,18,27;talwn:contact=-39.4,39.4,-25,-25,25,25 -39.2,39.2,-22.5,18.5,-19.5,21.5 0,27,14.5,21,17.5,24;yk7b0:contact=-39.4,39.4,-20,8,-8,20 -39.2,39.2,16.1,16.1,38.2,38.2 0,27,10.4,10.4,27,27;qnuvs:material=PC;pqqrd:material=Silicone rubber;593qj:material=PC;top.latch_z @ top.latch_z:mm1:16=16;top.latch_y @ top.latch_y:mm1:20=20;top.lid_w @ top.lid_w:mm1:12=12;talwn:layout=299,20.8,0,-0.5,19.3,78.8,78.3,27;#=ak7ntz",
+  "touches": "0=1;0:qnuvs=1;0:pqqrd=1;0:593qj=1;1=1;1:talwn=1",
+  "strength": "formed=",
+  "answer": "source=d4rboho2166136261;axis=z;solid=3093814841;strength=1648994545;up=[0,0,1];asked=1561620455;seconds=20"
+ },
+ "partBox": [
+  [-39.4,-39.16,0],
+  [39.4,39.16,27]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "duration": 0,
+ "clamps": [
+  {
+   "name": "Held by ring",
+   "faces": [
+    "flange flat [0,0,-1] from [-39.4,-39.16,0] to [39.4,39.16,0] 0t7z-lpm3-72-@j36e"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Lid forced up against the buttons",
+   "faces": [
+    "pins hole [-1,0,0] from [-7.6,18.45,14.45] to [7.6,21.55,17.55] 0t7z-tmgn-313-7y5q-7y5q-@gpgl",
+    "pins hole [-1,0,0] from [20.4,18.45,14.45] to [25.4,21.55,17.55] 0t7z-f1jl-314-7y5q-rf6x-@gpgl"
+   ],
+   "force": [0,0,"150 N"]
+  }
+ ]
+}

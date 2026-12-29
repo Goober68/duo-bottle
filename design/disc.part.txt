@@ -1,0 +1,11 @@
+partdown 3
+part "Spout seal" {
+  use gasket = part("gasket.part")
+  material "Silicone rubber" (density: 0.00115 g/mm3)
+  color "#c8553d"
+  made by cut
+  // Cut from the same sheet as the main seal, and drawn squeezed by a quarter. It is trimmed square so it clears nothing else.
+  sketch plan on xy { outline = circle(d: 21.8 mm) }
+  disc = extrude(plan, 0.75 * gasket.thick)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

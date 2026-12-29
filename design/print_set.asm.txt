@@ -1,0 +1,12 @@
+partdown 3
+assembly "Print set with TPU seals" {
+  // Only for making the print file: every printed part, plus the TPU stand-ins for the silicone seals
+  use body = part("body.part")
+  use top = part("top.part")
+  use collar = part("collar.part")
+  use lid_teal = part("lid_teal.part")
+  use lid_coral = part("lid_coral.part")
+  use button = part("button.part", copies: 2)
+  use gasket_tpu = part("gasket_tpu.part")
+  use disc_tpu = part("disc_tpu.part", copies: 2)
+}

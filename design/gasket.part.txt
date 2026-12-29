@@ -1,0 +1,18 @@
+partdown 3
+part "Main seal" {
+  use body = part("body.part")
+  material "Silicone rubber" (density: 0.00115 g/mm3)
+  color "#c8553d"
+  made by cut
+  param thick: length = 2.4 mm in 1.5..3 mm "Silicone sheet thickness"
+  // Seals the rim and the middle wall in one piece
+  sketch plan on xy {
+    rooms = round(circle(r: body.inner_r) & rect(100 mm, 200 mm, center: [body.divider / 2 + 50 mm, 0]), 6 mm) + round(circle(r: body.inner_r) & rect(100 mm, 200 mm, center: [-body.divider / 2 - 50 mm, 0]), 6 mm)
+    post_gaps = (circle(r: 60 mm) - circle(r: body.inner_r + 1.7 mm)) & rect(8.6 mm, 200 mm)
+    outline = circle(r: body.inner_r + 4.3 mm) - rooms - post_gaps
+  }
+  sheet = extrude(plan, thick)
+  frame under = place(sheet.bottom, at: [0, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+}

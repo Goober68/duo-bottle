@@ -1,0 +1,42 @@
+partdown 3
+part "Screw collar" {
+  use body = part("body.part")
+  use top = part("top.part")
+  use gasket = part("gasket.part")
+  material "PC"
+  color "#3f4a52"
+  made by print(walls: 5, infill: 60)
+  or made by print(process: "MJF"), material "PA12"
+
+  param loop_hole: length = 7 mm in 5..10 mm "Lanyard hole"
+  param loose: length = 0.8 mm in 0.5..1.4 mm "Thread looseness"
+  let bore_r = body.neck_d / 2 - 0.541 * body.pitch + loose / 2
+  let outer_r = body.neck_d / 2 + 4 mm
+  let skirt = 17 mm
+  let lip = 3.5 mm
+
+  // Heights here start under the lip that pulls the spout top down
+  sketch plan on xy(-4 mm - gasket.thick - skirt) {
+    ring = circle(r: outer_r)
+    grips = spin(circle(d: 5 mm, center: [outer_r + 1.6 mm, 0]), count: 36)
+    loop = slot(from: [outer_r - 4 mm, 0], to: [outer_r + 6 mm, 0], width: loop_hole + 9 mm)
+    outline = (ring - grips) + loop
+  }
+  ring = extrude(plan, skirt + 4 mm + gasket.thick + lip)
+  sketch bore_plan on xy { bore = circle(r: bore_r) }
+  bore = cut(bore_plan, depth: skirt + gasket.thick + 5 mm)
+  sketch mouth_plan on ring.top { mouth = circle(r: top.boss_r + 0.6 mm) }
+  mouth = cut(mouth_plan)
+  // The lanyard goes through here
+  loop_hole_cut = hole(ring.top, at: [outer_r + 6 mm, 0], d: loop_hole)
+  // Trims the loop to a tab that prints without supports
+  sketch tab_side on xz { below = polygon([[outer_r + 0.5 mm, -30 mm], [outer_r + 0.5 mm, -23.6 mm], [outer_r + 20 mm, -8 mm], [outer_r + 20 mm, -30 mm]]) }
+  tab_trim = cut(tab_side)
+  loop_edge = fillet(edges(loop_hole_cut.wall, ring.top), 1 mm)
+  start_bevel = chamfer(edges(ring.bottom, bore.walls), 1.6 mm)
+  turns = thread(bore.walls, pitch: body.pitch, length: skirt, from: ring.bottom)
+
+  frame loop_top = place(origin: [outer_r + 6 mm, 0, lip], z: [0, 0, 1], x: [1, 0, 0])
+  frame lip_under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(ring.top, at: [0, 0])
+}

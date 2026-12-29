@@ -1,0 +1,15 @@
+partdown 3
+part "TPU spout seal" {
+  use gasket = part("gasket.part")
+  material "TPU"
+  color "#e08a5b"
+  made by print(walls: 4, infill: 100, supports: false)
+  or made by cut, material "Silicone rubber"
+
+  // why: TPU 85A is much stiffer than the silicone, so this disc is thinner. At the silicone's thickness the lid could be too hard to shut.
+  param squeeze: length = 0.2 mm in 0..0.6 mm "Squeeze when shut"
+  sketch plan on xy { outline = circle(d: 21.8 mm) }
+  disc = extrude(plan, 0.75 * gasket.thick + squeeze)
+  frame print_bed = place(disc.bottom, at: [0, 0])
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

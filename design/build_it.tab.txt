@@ -1,0 +1,256 @@
+{
+ "title": "Build it",
+ "about": "Print it, coat the inside, cut the seals and put the top together",
+ "show": "build",
+ "format": "4.156",
+ "migratedFrom": "19ztseo=1iy1sv2",
+ "buy": [
+  {
+   "name": "{material} filament",
+   "parts": [
+    "body.part",
+    "top.part",
+    "collar.part",
+    "lid_teal.part",
+    "lid_coral.part",
+    "button.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}",
+   "inputs": [
+    "material = PC"
+   ]
+  },
+  {
+   "name": "Food-grade silicone sheet, 3/32 inch thick, 40A",
+   "parts": [
+    "gasket.part",
+    "disc.part"
+   ],
+   "note": "One 12 × 12 inch sheet makes every seal, with plenty to spare.",
+   "count": 1
+  }
+ ],
+ "tools": [
+  "Craft knife",
+  "Small hammer",
+  "3 mm drill bit, turned by hand",
+  "Food-grade silicone for coating, and a soft brush",
+  "Masking tape"
+ ],
+ "inputs": [
+  "72 mm <= body.d <= 80 mm",
+  "150 mm <= body.height <= 230 mm",
+  "gasket.thick = 2.4 mm"
+ ],
+ "before": [
+  {
+   "title": "Measure your silicone sheet",
+   "note": "It's sold as 2.4 mm thick, but can be about 0.3 mm over or under.\nMeasure it with calipers in a few places, without squeezing it.\nIf it isn't 2.3 to 2.5 mm, set Silicone sheet thickness to what you measured before you print."
+  },
+  {
+   "title": "Set the printer up for polycarbonate",
+   "note": "Dry the filament first: 80 °C for 8 hours in a drying oven.\nPick your slicer's PC preset, use a PEI plate with glue stick, and keep the printer closed.\nAdd a brim to the bottle. Let everything cool on the plate before you open the door, since this plastic warps and splits if it cools fast."
+  },
+  {
+   "title": "Print the top and a short neck first",
+   "note": "Set the bottle's Height to 40 mm and print it with the collar and top.\nThe collar should turn smoothly by hand. Polycarbonate shrinks a little more than PETG. If it binds, raise Thread looseness by 0.2 mm.\nThen set Height back to {body.height as length}."
+  },
+  {
+   "title": "Try the fit with printed seals",
+   "note": "The separate print set adds a main seal and two spout discs in TPU 85A.\nUse them to check the threads, lids and buttons before you cut any silicone.\nTPU is stiffer than the silicone, so the lids will feel harder to shut and may weep.\nSwap in the silicone seals before the leak test, and before you drink from it."
+  },
+  {
+   "title": "Try your silicone on a spare print",
+   "note": "Silicone grips polycarbonate weakly, and some prints stop it from setting.\nIf yours smells of vinegar as it sets, don't use it. That kind may crack this plastic.\nBrush some inside the short test neck and let it cure fully, oven step included.\nIt should be dry, hard to peel, and the neck should still fit its collar.\nCheck the label says it suits food and long contact with liquids."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "gasket.part"
+   ],
+   "inputs": [
+    "method = Cut"
+   ],
+   "steps": [
+    {
+     "title": "Cut the main seal",
+     "note": "Print the template and tape it to the silicone.\nCut the two half-round holes first, then the outside.",
+     "do": {
+      "tool": "knife",
+      "on": "all",
+      "in": "mat"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "disc.part"
+   ],
+   "inputs": [
+    "method = Cut"
+   ],
+   "steps": [
+    {
+     "title": "Cut two spout discs",
+     "note": "22 mm across, to fit snugly in the lids.",
+     "do": {
+      "tool": "knife",
+      "on": "all",
+      "in": "mat"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Coat the inside of the bottle",
+   "note": "Wash and dry the print. Mask the outside, the thread and the two posts.\nPour silicone in, turn the bottle to cover every wall, then drain it.\nFill the shallow step at the rim level with the rim. The main seal clamps that edge down.\nLet it set, then add a second coat. Aim for about 1 mm in all.",
+   "show": [
+    "body"
+   ]
+  },
+  {
+   "title": "Coat the underside and spouts of the top",
+   "note": "Brush a thin coat under the two openings and inside both spouts.\nKeep it off the outer ring, the pin holes and the spout lips.\nCure and wash it as the label says. Keep any oven step to 100 °C or less, and heat and cool it slowly.",
+   "show": [
+    "top"
+   ]
+  },
+  {
+   "title": "Seat the spout discs in the lids",
+   "note": "Press them into the round recess.\nThey should be snug. If one drops out, hold it with a small dab of food-grade silicone.",
+   "moves": [
+    {
+     "on": "lid_teal",
+     "up": "-z"
+    },
+    {
+     "add": "disc[0]",
+     "on": "lid_teal",
+     "from": "-z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "lid_coral",
+     "on": "lid_teal",
+     "from": "+z"
+    },
+    {
+     "add": "disc[1]",
+     "on": "lid_coral",
+     "from": "-z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Pin the flip lids to the top",
+   "note": "Clear the holes with the drill bit.\nHold both lids in place and tap one long pin through both.",
+   "moves": [
+    {
+     "up": "+z",
+     "on": "lid_teal"
+    },
+    {
+     "add": "top",
+     "on": "lid_teal",
+     "from": "-z"
+    },
+    {
+     "add": "pin[0]",
+     "on": "top",
+     "from": "-x",
+     "by": "press",
+     "with": "hammer"
+    }
+   ]
+  },
+  {
+   "title": "Drop the collar over the top",
+   "note": "Do this before the buttons, which stop it coming off.",
+   "moves": [
+    {
+     "add": "collar",
+     "on": "top",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the springs and buttons",
+   "note": "Stand a spring in each small seat.\nHold both buttons down on them and tap one long pin through both.",
+   "moves": [
+    {
+     "add": "spring",
+     "on": "top",
+     "from": "+z"
+    },
+    {
+     "add": "button",
+     "on": "top",
+     "from": "+y"
+    },
+    {
+     "add": "pin[1]",
+     "on": "top",
+     "from": "-x",
+     "by": "press",
+     "with": "hammer"
+    }
+   ]
+  },
+  {
+   "title": "Fit the main seal under the top",
+   "note": "Match its notches to the ones in the top.\nThe middle strip runs from front to back.",
+   "moves": [
+    {
+     "add": "gasket",
+     "on": "top",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Screw the bottle on",
+   "note": "Line the bottle's two posts up with the notches.\nHold the top still and turn only the collar, firmly by hand.",
+   "moves": [
+    {
+     "add": "body",
+     "on": "collar",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Tie on the lanyard",
+   "note": "Use a wrist loop, not a neck cord.",
+   "moves": [
+    {
+     "add": "lanyard",
+     "on": "collar",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Leak-test before you drink from it",
+   "note": "Color one side only. Shut both lids and tip it over a sink.\nThe clear side should stay clear and the outside dry.\nTug the lanyard hard over a soft surface before you trust it.\nCheck the coating each time you wash it. If it lifts, cracks or feels sticky, stop drinking from it.\nCool drinks only. Wash it by hand with mild soap.\nMost polycarbonate is made with BPA, so never drink from it bare or with a damaged coating. Keep it away from babies.",
+   "show": [
+    "body"
+   ]
+  }
+ ],
+ "flexible": [
+  "gasket",
+  "disc",
+  "lanyard",
+  "spring"
+ ]
+}

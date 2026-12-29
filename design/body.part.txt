@@ -1,0 +1,45 @@
+partdown 3
+part "Bottle" {
+  material "PC"
+  color "#e9e2d3"
+  made by print(walls: 5, infill: 100)
+  or made by print(process: "MJF"), material "PA12"
+
+  param d: length = 76 mm in 72..80 mm "Bottle diameter"
+  param height: length = 190 mm in 40..230 mm "Height"
+  param wall: length = 3 mm in 2.4..4 mm "Wall thickness"
+  param divider: length = 4 mm in 4..6 mm "Middle wall thickness"
+  param floor: length = 4 mm in 3..6 mm "Floor thickness"
+  let inner_r = d / 2 - wall
+  let neck_d = d + 6 mm
+  let neck_h = 18 mm
+  let pitch = 3 mm
+
+  sketch plan on xy { outline = circle(d: d) }
+  shell = extrude(plan, height)
+  // A thicker neck for the screw thread, sloped underneath so it prints without supports
+  sketch neck_plan on xz { half = polygon([[d / 2 - 1 mm, height - neck_h - 5 mm], [d / 2, height - neck_h - 4 mm], [neck_d / 2, height - neck_h], [neck_d / 2, height], [d / 2 - 1 mm, height]]) }
+  neck = revolve(neck_plan, axis: y)
+  // Two half-round chambers leave a full-height wall between the drinks
+  sketch right_plan on xy(height) { right_room = round(circle(r: inner_r) & rect(100 mm, 200 mm, center: [divider / 2 + 50 mm, 0]), 6 mm) }
+  right_room = cut(right_plan, depth: height - floor)
+  sketch left_plan on xy(height) { left_room = round(circle(r: inner_r) & rect(100 mm, 200 mm, center: [-divider / 2 - 50 mm, 0]), 6 mm) }
+  left_room = cut(left_plan, depth: height - floor)
+  // Rounded floors are easier to rinse
+  soft_floor = fillet(edges(right_room.floor, right_room.walls) + edges(left_room.floor, left_room.walls), 3 mm)
+  // why: the inside is coated with silicone. This step lets the coating wrap onto the rim, where the main seal clamps its edge down.
+  sketch lip_plan on xy(height) {
+    lips = round(circle(r: inner_r + 1.2 mm) & rect(100 mm, 200 mm, center: [divider / 2 + 50 mm - 1.2 mm, 0]), 7 mm) + round(circle(r: inner_r + 1.2 mm) & rect(100 mm, 200 mm, center: [-divider / 2 - 50 mm + 1.2 mm, 0]), 7 mm)
+  }
+  coating_lips = cut(lip_plan, depth: 1 mm)
+  foot_edge = chamfer(edges(shell.bottom, shell.sides), 1 mm)
+  // Screw thread for the collar
+  sketch relief on xz { bevel = polygon([[neck_d / 2 - 1.6 mm, height + 0.01 mm], [neck_d / 2 + 0.01 mm, height - 1.6 mm], [neck_d / 2 + 1 mm, height + 0.01 mm]]) }
+  start_bevel = cut(relief, axis: y)
+  turns = thread(neck.near([neck_d / 2, 0, height - 9 mm]), pitch: pitch, length: neck_h - 3 mm, from: neck.top)
+  // why: these posts stop the top from turning, so its seal always lines up with the middle wall
+  sketch post_plan on xy(height) { posts = (circle(r: inner_r + 4.3 mm) - circle(r: inner_r + 2 mm)) & rect(8 mm, 200 mm) }
+  posts = extrude(post_plan, 4.5 mm)
+  frame rim = place(origin: [0, 0, height], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(shell.bottom, at: [0, 0])
+}

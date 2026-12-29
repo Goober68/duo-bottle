@@ -1,0 +1,10 @@
+partdown 3
+part "Button spring" {
+  material "304 stainless"
+  color "#b9bec3"
+  bought
+  designation "4 mm wide x 10 mm long light compression spring, 0.4 mm wire"
+  // Drawn as it sits, slightly squeezed
+  coil = tube(along: helix(d: 3.6 mm, pitch: 1.6 mm, turns: 5), d: 0.4 mm)
+  frame foot = place(origin: [0, 0, -0.25 mm], z: [0, 0, 1], x: [1, 0, 0])
+}
